@@ -1,13 +1,13 @@
-# Build stage
-FROM node:20-alpine AS builder
+# Build stage - always runs natively on the host runner (no QEMU crash)
+FROM --platform=$BUILDPLATFORM node:20-alpine AS builder
 
 WORKDIR /app
 
 # Copy package files
 COPY package*.json ./
 
-# Install dependencies
-RUN npm ci --only=production=false
+# Install dependencies (cleaned up deprecated flag)
+RUN npm ci
 
 # Copy source code
 COPY . .
@@ -15,7 +15,7 @@ COPY . .
 # Build the application
 RUN npm run build
 
-# Production stage
+# Production stage - builds for both linux/amd64 and linux/arm64
 FROM nginx:alpine
 
 # Copy built assets from builder stage
