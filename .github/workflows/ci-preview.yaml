@@ -15,6 +15,7 @@ on:
 env:
   GIT_PR_NUMBER: ${{ github.event.number }}
   PR_EVENT_TYPE: ${{ github.event.action }}
+  BUILDX_NO_DEFAULT_ATTESTATIONS: 1
 
 jobs:
   build:
